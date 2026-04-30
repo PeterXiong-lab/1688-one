@@ -1,0 +1,26 @@
+name: Build EXE
+
+on: [push]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: 拉取代码
+        uses: actions/checkout@v4
+
+      - name: 安装依赖
+        run: pip install pyinstaller playwright pandas openpyxl
+
+      - name: 安装 Playwright 浏览器
+        run: python -m playwright install chromium
+
+      - name: 打包成 exe
+        run: pyinstaller --onefile --name=1688爬虫 --collect-all playwright 浏览器自动化录入数据.py
+
+      - name: 上传 exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: 1688爬虫
+          path: dist/1688爬虫.exe
